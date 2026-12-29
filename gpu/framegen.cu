@@ -33,7 +33,14 @@ FN Query query(const Endpoint &key, float x, float y, float z) {
 #pragma unroll
     for (int k = 0; k < 4; k++)
         delta = fminf(delta, fabsf(float(key.depth[(i + j * W) * 4 + k]) - q));
-    float4 c = tex2D<float4>(key.color, u + .5f, v + .5f);
+    float scale = key.exposure ? 1.5f : 1.f;
+    float4 c = tex2D<float4>(key.color, (u + .5f) * scale, (v + .5f) * scale);
+    if (key.exposure) {
+        float k = .01f / tex2D<float>(key.exposure, 0, 0);
+        c.x = fmaxf(0, exp2f(c.x * 9.22757804f) - 1) * k;
+        c.y = fmaxf(0, exp2f(c.y * 9.22757804f) - 1) * k;
+        c.z = fmaxf(0, exp2f(c.z * 9.22757804f) - 1) * k;
+    }
     return {{c.x, c.y, c.z}, valid && delta <= fmaxf(.5f, .012f * q) ? 1.f : 0.f};
 }
 
@@ -223,8 +230,8 @@ template <int radius, int pct> __global__ void smooth(const uchar4 *im, uchar4 *
         out[p] = center;
         return;
     }
-    float nw = getp(im, p - W - 1).y(), ne = getp(im, p - W + 1).y(),
-          sw = getp(im, p + W - 1).y(), se = getp(im, p + W + 1).y();
+    float nw = getp(im, p - W - 1).y(), ne = getp(im, p - W + 1).y(), sw = getp(im, p + W - 1).y(),
+          se = getp(im, p + W + 1).y();
     float gx = .125f * (ne - nw + se - sw + 2 * (getp(im, p + 1).y() - getp(im, p - 1).y()));
     float gy = .125f * (sw - nw + se - ne + 2 * (getp(im, p + W).y() - getp(im, p - W).y()));
     float power = gx * gx + gy * gy;
@@ -252,8 +259,7 @@ template <int radius, int pct> __global__ void smooth(const uchar4 *im, uchar4 *
 #undef FN
 } // namespace
 
-cudaError_t snapshot(const ushort4 *rgba, const float *reverseZ, ushort4 *dst,
-                     cudaStream_t stream) {
+cudaError_t snapshot(const ushort4 *rgba, const float *reverseZ, ushort4 *dst, cudaStream_t stream) {
     copydata<<<3600, 256, 0, stream>>>(rgba, reverseZ, dst);
     return cudaPeekAtLastError();
 }
@@ -262,8 +268,7 @@ cudaError_t interpolate(Endpoint left, Endpoint right, const __half *target, flo
                         Archive history, uchar4 *rgba, cudaStream_t stream) {
     if (history.size < 0 || history.size > 6 || !(phase >= 0 && phase <= 1))
         return cudaErrorInvalidValue;
-    generate<<<dim3(60, 135), dim3(32, 8), 0, stream>>>(left, right, target, phase, history,
-                                                        rgba);
+    generate<<<dim3(60, 135), dim3(32, 8), 0, stream>>>(left, right, target, phase, history, rgba);
     return cudaPeekAtLastError();
 }
 

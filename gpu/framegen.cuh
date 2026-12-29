@@ -32,6 +32,8 @@ struct Endpoint {
     cudaTextureObject_t color;
     const __half *depth; // four interleaved samples per output pixel
     Projection fromTarget;
+    // When supplied, color is the 2880x1620 pre-resolve log-HDR map.
+    cudaTextureObject_t exposure = 0;
 };
 
 struct Archive {
@@ -40,8 +42,7 @@ struct Archive {
     int size;
 };
 
-cudaError_t snapshot(const ushort4 *rgba16, const float *reverseZ, ushort4 *dst,
-                     cudaStream_t stream);
+cudaError_t snapshot(const ushort4 *rgba16, const float *reverseZ, ushort4 *dst, cudaStream_t stream);
 cudaError_t interpolate(Endpoint left, Endpoint right, const __half *targetDepth, float phase,
                         Archive history, uchar4 *rgba, cudaStream_t stream);
 // IDs: one uint32 per pixel, four local 8-bit labels. All images must be distinct.

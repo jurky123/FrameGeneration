@@ -19,3 +19,13 @@ output/
 *.zip
 *.log
 .env
+
+*.npz
+*.npy
+*.safetensors
+*.ptx
+*.pyd
+*.raw
+*.rgb
+*.csv
+*.dmp
