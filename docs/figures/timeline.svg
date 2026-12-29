@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="394" viewBox="0 0 1010 394" role="img" aria-labelledby="title desc">
+<title id="title">一个着色区间的四倍帧生成</title>
+<desc id="desc">已知左右两张着色关键帧，三个中间时刻只计算几何，分别查询两端状态。每次提交三个中间帧和右端关键帧。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#96b1c4"/></marker></defs>
+<style>text{font-family:system-ui,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-anchor:middle}.time{font-size:21px;fill:#dbe8f3}.node{font-weight:700;font-size:17px;fill:#102337}.sub{font-size:14px;fill:#244358}</style>
+<rect width="1010" height="394" rx="16" fill="#102337"/>
+<path d="M95 125H915" stroke="#7999b0" stroke-width="2"/>
+<text x="505" y="47" font-size="23" font-weight="bold" fill="#ffffff">4× 帧生成  ·  两个着色时刻之间</text>
+<g transform="translate(95 0)">
+<text y="100" class="time">t₀</text>
+<circle cy="125" r="8" fill="#f5bb65" stroke="#102337" stroke-width="3"/>
+<rect x="-80" y="151" width="160" height="66" rx="8" fill="#ffdfad"/>
+<text y="179" class="node">720p 真实着色</text>
+<text y="201" class="sub">更新着色状态</text>
+<path d="M0 218V262" stroke="#96b1c4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-80" y="271" width="160" height="46" rx="8" fill="#1f3c52"/>
+<text y="300" font-size="17" fill="white">关键帧</text></g>
+<g transform="translate(300 0)">
+<text y="100" class="time">¼</text>
+<circle cy="125" r="8" fill="#4cd3c4" stroke="#102337" stroke-width="3"/>
+<rect x="-80" y="151" width="160" height="66" rx="8" fill="#a2e7e2"/>
+<text y="179" class="node">1080p 几何</text>
+<text y="201" class="sub">查询两端状态</text>
+<path d="M0 218V262" stroke="#96b1c4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-80" y="271" width="160" height="46" rx="8" fill="#1f3c52"/>
+<text y="300" font-size="17" fill="white">生成帧 1</text></g>
+<g transform="translate(505 0)">
+<text y="100" class="time">½</text>
+<circle cy="125" r="8" fill="#4cd3c4" stroke="#102337" stroke-width="3"/>
+<rect x="-80" y="151" width="160" height="66" rx="8" fill="#a2e7e2"/>
+<text y="179" class="node">1080p 几何</text>
+<text y="201" class="sub">查询两端状态</text>
+<path d="M0 218V262" stroke="#96b1c4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-80" y="271" width="160" height="46" rx="8" fill="#1f3c52"/>
+<text y="300" font-size="17" fill="white">生成帧 2</text></g>
+<g transform="translate(710 0)">
+<text y="100" class="time">¾</text>
+<circle cy="125" r="8" fill="#4cd3c4" stroke="#102337" stroke-width="3"/>
+<rect x="-80" y="151" width="160" height="66" rx="8" fill="#a2e7e2"/>
+<text y="179" class="node">1080p 几何</text>
+<text y="201" class="sub">查询两端状态</text>
+<path d="M0 218V262" stroke="#96b1c4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-80" y="271" width="160" height="46" rx="8" fill="#1f3c52"/>
+<text y="300" font-size="17" fill="white">生成帧 3</text></g>
+<g transform="translate(915 0)">
+<text y="100" class="time">t₁</text>
+<circle cy="125" r="8" fill="#f5bb65" stroke="#102337" stroke-width="3"/>
+<rect x="-80" y="151" width="160" height="66" rx="8" fill="#ffdfad"/>
+<text y="179" class="node">720p 真实着色</text>
+<text y="201" class="sub">更新着色状态</text>
+<path d="M0 218V262" stroke="#96b1c4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="-80" y="271" width="160" height="46" rx="8" fill="#1f3c52"/>
+<text y="300" font-size="17" fill="white">关键帧</text></g>
+<path d="M220 327v10H995v-10" fill="none" stroke="#4cd3c4" stroke-width="2"/>
+<text x="607" y="370" font-size="17" fill="#b8f2e9">本区间依次提交的四帧</text>
+<text x="95" y="369" fill="#b5c8d8" font-size="15">上一帧已提交</text>
+</svg>

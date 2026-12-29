@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.24)
+project(geometry_fg LANGUAGES CXX CUDA)
+add_library(geometry_fg STATIC framegen.cu)
+target_include_directories(geometry_fg PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_features(geometry_fg PUBLIC cuda_std_17)
+target_compile_options(geometry_fg PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:--use_fast_math>)
+add_executable(query_example example.cu)
+target_link_libraries(query_example PRIVATE geometry_fg)
